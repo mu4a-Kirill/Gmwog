@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Gmwog.Api/Gmwog.Api.csproj" Id="2a2e5263-7e35-429c-94ff-52fe95d4958c" />
+  <Project Path="Gmwog.Wpf/Gmwog.Wpf.csproj" Id="48289cfd-1417-4e4c-8af6-da2d3ad5bc71" />
+</Solution>

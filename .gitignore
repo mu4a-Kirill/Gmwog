@@ -1,0 +1,37 @@
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Build output
+bin/
+obj/
+[Bb]uild/
+[Dd]ebug/
+[Rr]elease/
+x64/
+x86/
+
+# NuGet packages restored by Visual Studio
+packages/
+*.nupkg
+
+# Local databases and logs
+*.mdf
+*.ldf
+*.ndf
+*.log
+
+# Test and temporary files
+TestResults/
+*.tmp
+*.temp
+*.cache
+.DS_Store
+Thumbs.db
+
+# Python test cache
+__pycache__/
+*.pyc

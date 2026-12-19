@@ -1,0 +1,564 @@
+<Window x:Class="Gmwog.Wpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="GMWOG — маркетплейс" Width="1360" Height="860" MinWidth="1120" MinHeight="720"
+        WindowStartupLocation="CenterScreen" Loaded="Window_Loaded" Closing="Window_Closing"
+        FontFamily="Segoe UI" FontSize="13" Background="#F3F5F7">
+    <Window.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#263238"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="FontSize" Value="19"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+        <Style x:Key="FieldLabel" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Margin" Value="0,8,0,4"/>
+        </Style>
+        <Style x:Key="HintText" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}">
+            <Setter Property="Foreground" Value="#68727D"/>
+            <Setter Property="FontSize" Value="12"/>
+        </Style>
+        <Style x:Key="CardBorder" TargetType="Border">
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="BorderBrush" Value="#DDE2E7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="7"/>
+            <Setter Property="Padding" Value="14"/>
+            <Setter Property="Margin" Value="6"/>
+        </Style>
+        <Style TargetType="Button">
+            <Setter Property="Padding" Value="13,7"/>
+            <Setter Property="Margin" Value="4"/>
+            <Setter Property="MinHeight" Value="34"/>
+            <Setter Property="Background" Value="#E8ECEF"/>
+            <Setter Property="Foreground" Value="#20262D"/>
+            <Setter Property="BorderBrush" Value="#D2D8DD"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="ButtonBorder" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="5" Padding="{TemplateBinding Padding}"
+                                SnapsToDevicePixels="True">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              RecognizesAccessKey="True"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Opacity" Value="0.82"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter Property="Opacity" Value="0.68"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.42"/>
+                                <Setter Property="Cursor" Value="Arrow"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#176B87"/>
+            <Setter Property="Foreground" Value="White"/>
+            <Setter Property="BorderBrush" Value="#176B87"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+        </Style>
+        <Style x:Key="DangerButton" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+            <Setter Property="Background" Value="#FFF0F0"/>
+            <Setter Property="Foreground" Value="#A12626"/>
+            <Setter Property="BorderBrush" Value="#E6BABA"/>
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="MinHeight" Value="33"/>
+            <Setter Property="BorderBrush" Value="#C8D0D6"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Padding" Value="7,5"/>
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="MinHeight" Value="33"/>
+            <Setter Property="BorderBrush" Value="#C8D0D6"/>
+        </Style>
+        <Style TargetType="DataGrid">
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="AutoGenerateColumns" Value="False"/>
+            <Setter Property="CanUserAddRows" Value="False"/>
+            <Setter Property="SelectionMode" Value="Single"/>
+            <Setter Property="RowHeaderWidth" Value="0"/>
+            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
+            <Setter Property="HorizontalGridLinesBrush" Value="#E8ECEF"/>
+            <Setter Property="BorderBrush" Value="#DDE2E7"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+            <Setter Property="AlternatingRowBackground" Value="#F7F9FA"/>
+            <Setter Property="RowHeight" Value="34"/>
+        </Style>
+        <Style TargetType="DataGridColumnHeader">
+            <Setter Property="Background" Value="#EDF1F3"/>
+            <Setter Property="FontWeight" Value="SemiBold"/>
+            <Setter Property="Padding" Value="8,7"/>
+            <Setter Property="BorderBrush" Value="#DDE2E7"/>
+        </Style>
+        <Style TargetType="TabItem">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="10,4"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#202B33" Padding="18,10">
+            <DockPanel>
+                <StackPanel>
+                    <TextBlock Text="GMWOG" Foreground="White" FontSize="25" FontWeight="Bold"/>
+                    <TextBlock Text="Маркетплейс" Foreground="#BFC9CF" FontSize="12"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <TextBlock x:Name="SessionText" Text="Гость" Foreground="White" FontWeight="SemiBold"
+                               VerticalAlignment="Center" Margin="8,0,12,0"/>
+                    <Button Content="Обновить данные" Click="Refresh_Click"
+                            ToolTip="Повторно загрузить данные с сервера"/>
+                    <Button x:Name="LoginButton" Content="Вход" Click="Login_Click" Style="{StaticResource PrimaryButton}"/>
+                    <Button x:Name="RegisterButton" Content="Регистрация" Click="Register_Click"/>
+                    <Button x:Name="LogoutButton" Content="Выйти" Click="Logout_Click" Visibility="Collapsed"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <TabControl Grid.Row="1" Margin="8">
+            <TabItem x:Name="CatalogTab" Header="Каталог">
+                <Grid Margin="4">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="3*" MinWidth="520"/>
+                        <ColumnDefinition Width="2*" MinWidth="370"/>
+                    </Grid.ColumnDefinitions>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <Border Grid.ColumnSpan="2" Style="{StaticResource CardBorder}" Padding="12,10">
+                        <StackPanel>
+                            <WrapPanel VerticalAlignment="Center">
+                                <StackPanel Margin="0,0,16,6" Width="270">
+                                    <TextBlock Text="Название товара" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                                    <TextBox x:Name="SearchBox" TextChanged="Filters_TextChanged"
+                                             ToolTip="Введите часть названия товара"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,16,6" Width="210">
+                                    <TextBlock Text="Категория" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                                    <ComboBox x:Name="CategoryFilter" DisplayMemberPath="Name"
+                                              SelectionChanged="CategoryFilter_SelectionChanged"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,6" Width="115">
+                                    <TextBlock Text="Цена от, ₽" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                                    <TextBox x:Name="MinPriceBox" TextChanged="Filters_TextChanged"/>
+                                </StackPanel>
+                                <StackPanel Margin="0,0,12,6" Width="115">
+                                    <TextBlock Text="Цена до, ₽" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                                    <TextBox x:Name="MaxPriceBox" TextChanged="Filters_TextChanged"/>
+                                </StackPanel>
+                                <Button Content="Сбросить фильтры" Click="ResetFilter_Click" VerticalAlignment="Bottom" Margin="0,0,4,6"/>
+                            </WrapPanel>
+                            <TextBlock Text="Список обновляется автоматически при изменении поиска и фильтров."
+                                       Style="{StaticResource HintText}"/>
+                        </StackPanel>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource CardBorder}" Padding="10">
+                        <DataGrid x:Name="ProductsGrid" IsReadOnly="True" SelectionChanged="ProductsGrid_SelectionChanged">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                                <DataGridTextColumn Header="Категория" Binding="{Binding CategoryName}" Width="125"/>
+                                <DataGridTextColumn Header="Цена, ₽" Binding="{Binding Price, StringFormat=N2}" Width="90"/>
+                                <DataGridTextColumn Header="Рейтинг" Binding="{Binding AverageRating}" Width="70"/>
+                                <DataGridTextColumn Header="Склад" Binding="{Binding StockQuantity}" Width="65"/>
+                                <DataGridTextColumn Header="Доступность" Binding="{Binding Availability}" Width="105"/>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource CardBorder}" Padding="0">
+                        <ScrollViewer VerticalScrollBarVisibility="Auto" Padding="16">
+                            <StackPanel>
+                                <TextBlock x:Name="ProductNameText" Text="Выберите товар из списка"
+                                           FontSize="22" FontWeight="SemiBold" Margin="0,0,0,10"/>
+                                <Border Height="175" Background="#F5F7F8" BorderBrush="#E2E6E9" BorderThickness="1"
+                                        CornerRadius="5" Margin="0,0,0,12">
+                                    <Image x:Name="ProductImage" Stretch="Uniform" Margin="8"/>
+                                </Border>
+                                <TextBlock x:Name="ProductMetaText" LineHeight="25" Margin="0,0,0,10"/>
+                                <TextBlock Text="Описание" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                                <TextBlock x:Name="ProductDescriptionText" Margin="0,0,0,12"/>
+
+                                <Border x:Name="PurchasePanel" Background="#F2F8FA" BorderBrush="#CFE1E7"
+                                        BorderThickness="1" CornerRadius="5" Padding="10" Margin="0,0,0,12"
+                                        Visibility="Collapsed">
+                                    <StackPanel>
+                                        <TextBlock Text="Покупка" FontWeight="SemiBold" FontSize="15"/>
+                                        <StackPanel Orientation="Horizontal" Margin="0,8,0,4">
+                                            <TextBlock Text="Количество" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                            <TextBox x:Name="QuantityBox" Text="1" Width="70"/>
+                                        </StackPanel>
+                                        <WrapPanel>
+                                            <Button x:Name="AddCartButton" Content="В корзину" Click="AddCart_Click" Style="{StaticResource PrimaryButton}"/>
+                                            <Button x:Name="AddFavoriteButton" Content="В избранное" Click="AddFavorite_Click"/>
+                                            <Button x:Name="BuyNowButton" Content="Купить сейчас" Click="BuyNow_Click"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Border>
+                                <TextBlock x:Name="GuestHint" Style="{StaticResource HintText}" FontSize="13"
+                                           Text="Чтобы покупать товары, пользоваться корзиной и избранным или оставлять отзывы, войдите в аккаунт."
+                                           Margin="0,0,0,12"/>
+
+                                <Separator Margin="0,2,0,12"/>
+                                <TextBlock Text="Отзывы покупателей" FontSize="17" FontWeight="SemiBold" Margin="0,0,0,8"/>
+                                <DataGrid x:Name="ReviewsGrid" Height="175" IsReadOnly="True">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Оценка" Binding="{Binding Rating}" Width="65"/>
+                                        <DataGridTextColumn Header="Пользователь" Binding="{Binding Login}" Width="110"/>
+                                        <DataGridTextColumn Header="Отзыв" Binding="{Binding ReviewText}" Width="*"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+
+                                <StackPanel x:Name="ReviewEditorPanel" Visibility="Collapsed" Margin="0,12,0,0">
+                                    <TextBlock Text="Оставить отзыв" FontWeight="SemiBold" FontSize="15"/>
+                                    <TextBlock Text="Ваша оценка" Style="{StaticResource FieldLabel}"/>
+                                    <ComboBox x:Name="RatingCombo" Width="80" SelectedIndex="4" HorizontalAlignment="Left">
+                                        <ComboBoxItem Content="1"/><ComboBoxItem Content="2"/><ComboBoxItem Content="3"/>
+                                        <ComboBoxItem Content="4"/><ComboBoxItem Content="5"/>
+                                    </ComboBox>
+                                    <TextBlock Text="Текст отзыва" Style="{StaticResource FieldLabel}"/>
+                                    <TextBox x:Name="ReviewTextBox" Height="75" AcceptsReturn="True" TextWrapping="Wrap"
+                                             VerticalContentAlignment="Top"/>
+                                    <Button x:Name="SubmitReviewButton" Content="Сохранить отзыв" Click="SubmitReview_Click"
+                                            Style="{StaticResource PrimaryButton}" HorizontalAlignment="Right" Margin="0,8,0,0"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </ScrollViewer>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="FavoritesTab" Header="Избранное" Visibility="Collapsed">
+                <Grid Margin="6">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <TextBlock Text="Избранные товары" Style="{StaticResource SectionTitle}" Margin="6"/>
+                    <DataGrid x:Name="FavoritesGrid" Grid.Row="1" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                            <DataGridTextColumn Header="Категория" Binding="{Binding CategoryName}" Width="180"/>
+                            <DataGridTextColumn Header="Цена, ₽" Binding="{Binding Price, StringFormat=N2}" Width="110"/>
+                            <DataGridTextColumn Header="На складе" Binding="{Binding StockQuantity}" Width="100"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <StackPanel Grid.Row="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Перенести в корзину" Click="MoveFavorite_Click" Style="{StaticResource PrimaryButton}"/>
+                        <Button Content="Удалить из избранного" Click="RemoveFavorite_Click" Style="{StaticResource DangerButton}"/>
+                    </StackPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="CartTab" Header="Корзина" Visibility="Collapsed">
+                <Grid Margin="6">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <StackPanel Margin="6">
+                        <TextBlock Text="Корзина" Style="{StaticResource SectionTitle}" Margin="0"/>
+                        <TextBlock Text="Чтобы изменить количество, выделите строку, измените число в столбце и нажмите «Сохранить количество»."
+                                   Style="{StaticResource HintText}"/>
+                    </StackPanel>
+                    <DataGrid x:Name="CartGrid" Grid.Row="1" IsReadOnly="False">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Товар" Binding="{Binding Product.Name}" IsReadOnly="True" Width="*"/>
+                            <DataGridTextColumn Header="Цена, ₽" Binding="{Binding Product.Price, StringFormat=N2}" IsReadOnly="True" Width="120"/>
+                            <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="120"/>
+                            <DataGridTextColumn Header="Сумма, ₽" Binding="{Binding LineTotal, StringFormat=N2}" IsReadOnly="True" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <DockPanel Grid.Row="2" Margin="6">
+                        <TextBlock x:Name="CartTotalText" Text="Итого: 0 ₽" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center"/>
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="Сохранить количество" Click="UpdateCart_Click"/>
+                            <Button Content="Удалить выбранный товар" Click="RemoveCartItem_Click" Style="{StaticResource DangerButton}"/>
+                            <Button Content="Оформить корзину" Click="CheckoutCart_Click" Style="{StaticResource PrimaryButton}"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="CheckoutTab" Header="Оформление" Visibility="Collapsed">
+                <Grid Margin="18">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/><ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    <Border Style="{StaticResource CardBorder}" Margin="6">
+                        <StackPanel>
+                            <TextBlock Text="Оформление заказа" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock x:Name="CheckoutInfoText" Text="Выберите товар или перейдите к оформлению корзины."
+                                       FontWeight="SemiBold" Margin="0,0,0,10"/>
+                            <TextBlock Text="Способ получения" Style="{StaticResource FieldLabel}"/>
+                            <ComboBox x:Name="ReceivingMethodCombo" SelectedIndex="0"
+                                      SelectionChanged="ReceivingMethodCombo_SelectionChanged">
+                                <ComboBoxItem Content="Самовывоз из пункта выдачи" Tag="Pickup"/>
+                                <ComboBoxItem Content="Доставка по адресу" Tag="Delivery"/>
+                            </ComboBox>
+
+                            <StackPanel x:Name="PickupPanel">
+                                <TextBlock Text="Пункт выдачи" Style="{StaticResource FieldLabel}"/>
+                                <ComboBox x:Name="PickupPointCombo" DisplayMemberPath="DisplayName"/>
+                                <TextBlock Text="Выберите адрес, из которого заберёте заказ." Style="{StaticResource HintText}" Margin="0,4,0,0"/>
+                            </StackPanel>
+
+                            <StackPanel x:Name="DeliveryPanel" Visibility="Collapsed">
+                                <TextBlock Text="Адрес доставки" Style="{StaticResource FieldLabel}"/>
+                                <TextBox x:Name="DeliveryAddressBox" Height="90" AcceptsReturn="True" TextWrapping="Wrap"
+                                         VerticalContentAlignment="Top"/>
+                                <TextBlock Text="Укажите город, улицу, дом, корпус и квартиру." Style="{StaticResource HintText}" Margin="0,4,0,0"/>
+                            </StackPanel>
+
+                            <Button Content="Подтвердить заказ" Click="PlaceOrder_Click" Style="{StaticResource PrimaryButton}"
+                                    Width="210" HorizontalAlignment="Left" Margin="0,20,0,0"/>
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="6">
+                        <StackPanel>
+                            <TextBlock Text="Правила получения" Style="{StaticResource SectionTitle}"/>
+                            <TextBlock Text="• До 600 ₽ включительно — только самовывоз из пункта выдачи." Margin="0,4,0,10"/>
+                            <TextBlock Text="• Больше 600 ₽ — доставка по адресу или самовывоз." Margin="0,0,0,10"/>
+                            <TextBlock Text="• При подтверждении сервер повторно проверяет цены, остатки и доступность товаров." Margin="0,0,0,10"/>
+                            <TextBlock Text="После оформления заказ появится на вкладке «Мои заказы»." Style="{StaticResource HintText}"/>
+                        </StackPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="OrdersTab" Header="Мои заказы" Visibility="Collapsed">
+                <Grid Margin="6">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="190"/>
+                    </Grid.RowDefinitions>
+                    <WrapPanel>
+                        <TextBlock Text="История заказов" Style="{StaticResource SectionTitle}" Margin="6,0,20,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="Порядок:" VerticalAlignment="Center" Margin="4,0,6,0"/>
+                        <ComboBox x:Name="OrderSortCombo" Width="180" SelectedIndex="0" SelectionChanged="OrderSortCombo_SelectionChanged">
+                            <ComboBoxItem Content="Сначала новые" Tag="desc"/>
+                            <ComboBoxItem Content="Сначала старые" Tag="asc"/>
+                        </ComboBox>
+                        <Button Content="Обновить историю" Click="LoadOrders_Click"/>
+                    </WrapPanel>
+                    <DataGrid x:Name="OrdersGrid" Grid.Row="1" IsReadOnly="True" SelectionChanged="OrdersGrid_SelectionChanged" Margin="0,8,0,8">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="№" Binding="{Binding OrderId}" Width="55"/>
+                            <DataGridTextColumn Header="Дата" Binding="{Binding CreatedAt, StringFormat=dd.MM.yyyy HH:mm}" Width="150"/>
+                            <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="150"/>
+                            <DataGridTextColumn Header="Сумма, ₽" Binding="{Binding TotalAmount, StringFormat=N2}" Width="100"/>
+                            <DataGridTextColumn Header="Получение" Binding="{Binding ReceivingMethod}" Width="100"/>
+                            <DataGridTextColumn Header="Адрес или пункт выдачи" Binding="{Binding Destination}" Width="*"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <TextBlock Grid.Row="2" Text="Состав выбранного заказа" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,6"/>
+                    <DataGrid x:Name="OrderItemsGrid" Grid.Row="3" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Товар" Binding="{Binding ProductName}" Width="*"/>
+                            <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="110"/>
+                            <DataGridTextColumn Header="Цена покупки, ₽" Binding="{Binding UnitPrice, StringFormat=N2}" Width="140"/>
+                            <DataGridTextColumn Header="Сумма, ₽" Binding="{Binding LineTotal, StringFormat=N2}" Width="120"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+
+            <TabItem x:Name="AdminTab" Header="Администрирование" Visibility="Collapsed">
+                <TabControl>
+                    <TabItem Header="Товары">
+                        <Grid Margin="6">
+                            <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="450"/></Grid.ColumnDefinitions>
+                            <Grid Margin="0,0,8,0">
+                                <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+                                <TextBlock Text="Список товаров" Style="{StaticResource SectionTitle}" Margin="0,0,0,8"/>
+                                <DataGrid x:Name="AdminProductsGrid" Grid.Row="1" IsReadOnly="True" SelectionChanged="AdminProductsGrid_SelectionChanged">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="Товар" Binding="{Binding Name}" Width="*"/>
+                                        <DataGridTextColumn Header="Цена, ₽" Binding="{Binding Price}" Width="90"/>
+                                        <DataGridTextColumn Header="Склад" Binding="{Binding StockQuantity}" Width="75"/>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                            <Border Grid.Column="1" Style="{StaticResource CardBorder}" Margin="0" Padding="14">
+                                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                    <StackPanel>
+                                        <TextBlock Text="Карточка товара" Style="{StaticResource SectionTitle}"/>
+                                        <TextBlock Text="Выберите товар слева для редактирования или нажмите «Новый товар»." Style="{StaticResource HintText}"/>
+                                        <TextBlock Text="Название" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="AdminProductName"/>
+                                        <TextBlock Text="Категория" Style="{StaticResource FieldLabel}"/>
+                                        <ComboBox x:Name="AdminProductCategory" DisplayMemberPath="Name" SelectedValuePath="CategoryId"/>
+                                        <TextBlock Text="Описание" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="AdminProductDescription" Height="75" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"/>
+                                        <TextBlock Text="Цена, ₽" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="AdminProductPrice"/>
+                                        <TextBlock Text="Количество на складе, шт." Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="AdminProductStock"/>
+                                        <TextBlock Text="Штук в одной упаковке (необязательно)" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="AdminProductUnits"/>
+                                        <TextBlock Text="Путь к изображению" Style="{StaticResource FieldLabel}"/>
+                                        <TextBox x:Name="AdminProductImage"/>
+                                        <TextBlock Text="Например: images/products/mug.png" Style="{StaticResource HintText}" Margin="0,4,0,0"/>
+                                        <CheckBox x:Name="AdminProductAvailable" Content="Товар доступен для покупки" Margin="0,14,0,8"/>
+                                        <WrapPanel>
+                                            <Button Content="Новый товар" Click="NewProduct_Click"/>
+                                            <Button Content="Сохранить товар" Click="SaveProduct_Click" Style="{StaticResource PrimaryButton}"/>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </ScrollViewer>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem Header="Категории">
+                        <Grid Margin="12">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <TextBlock Text="Категории товаров" Style="{StaticResource SectionTitle}"/>
+                            <DataGrid x:Name="AdminCategoriesGrid" Grid.Row="1" IsReadOnly="True" SelectionChanged="AdminCategoriesGrid_SelectionChanged">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="240"/>
+                                    <DataGridTextColumn Header="Описание" Binding="{Binding Description}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <Border Grid.Row="2" Style="{StaticResource CardBorder}" Margin="0,10,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Создание или редактирование категории" FontWeight="SemiBold" FontSize="15"/>
+                                    <Grid Margin="0,4,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="300"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,12,0">
+                                            <TextBlock Text="Название категории" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                                            <TextBox x:Name="AdminCategoryName"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="Описание категории" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                                            <TextBox x:Name="AdminCategoryDescription"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <WrapPanel>
+                                        <Button Content="Новая категория" Click="NewCategory_Click" Margin="0,8,4,0"/>
+                                        <Button Content="Сохранить категорию" Click="SaveCategory_Click" Style="{StaticResource PrimaryButton}" Margin="0,8,4,0"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem Header="Пункты выдачи">
+                        <Grid Margin="12">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <TextBlock Text="Пункты выдачи заказов" Style="{StaticResource SectionTitle}"/>
+                            <DataGrid x:Name="AdminPickupPointsGrid" Grid.Row="1" IsReadOnly="True" SelectionChanged="AdminPickupPointsGrid_SelectionChanged">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="230"/>
+                                    <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="*"/>
+                                    <DataGridCheckBoxColumn Header="Активен" Binding="{Binding IsActive}" Width="80"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <Border Grid.Row="2" Style="{StaticResource CardBorder}" Margin="0,10,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Создание или редактирование пункта выдачи" FontWeight="SemiBold" FontSize="15"/>
+                                    <Grid Margin="0,4,0,0">
+                                        <Grid.ColumnDefinitions><ColumnDefinition Width="300"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                                        <StackPanel Margin="0,0,12,0">
+                                            <TextBlock Text="Название пункта" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                                            <TextBox x:Name="AdminPickupName"/>
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="1">
+                                            <TextBlock Text="Адрес пункта выдачи" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                                            <TextBox x:Name="AdminPickupAddress"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <CheckBox x:Name="AdminPickupActive" Content="Пункт активен и доступен при оформлении заказа" Margin="0,12,0,4"/>
+                                    <WrapPanel>
+                                        <Button Content="Новый пункт выдачи" Click="NewPickupPoint_Click" Margin="0,8,4,0"/>
+                                        <Button Content="Сохранить пункт выдачи" Click="SavePickupPoint_Click" Style="{StaticResource PrimaryButton}" Margin="0,8,4,0"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </Border>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem Header="Заказы пользователей">
+                        <Grid Margin="12">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="180"/></Grid.RowDefinitions>
+                            <TextBlock Text="Заказы пользователей" Style="{StaticResource SectionTitle}"/>
+                            <DataGrid x:Name="AdminOrdersGrid" Grid.Row="1" IsReadOnly="True" SelectionChanged="AdminOrdersGrid_SelectionChanged">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="№" Binding="{Binding OrderId}" Width="55"/>
+                                    <DataGridTextColumn Header="Пользователь" Binding="{Binding UserLogin}" Width="130"/>
+                                    <DataGridTextColumn Header="Дата" Binding="{Binding CreatedAt, StringFormat=dd.MM.yyyy HH:mm}" Width="150"/>
+                                    <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="145"/>
+                                    <DataGridTextColumn Header="Сумма, ₽" Binding="{Binding TotalAmount}" Width="100"/>
+                                    <DataGridTextColumn Header="Куда" Binding="{Binding Destination}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,10,0,10">
+                                <TextBlock Text="Новый статус выбранного заказа:" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <ComboBox x:Name="AdminOrderStatusCombo" Width="220" DisplayMemberPath="Name"/>
+                                <Button Content="Изменить статус" Click="UpdateOrderStatus_Click" Style="{StaticResource PrimaryButton}"/>
+                            </StackPanel>
+                            <TextBlock Grid.Row="3" Text="Состав выбранного заказа" FontWeight="SemiBold" FontSize="15" Margin="0,0,0,6"/>
+                            <DataGrid x:Name="AdminOrderItemsGrid" Grid.Row="4" IsReadOnly="True">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Товар" Binding="{Binding ProductName}" Width="*"/>
+                                    <DataGridTextColumn Header="Количество" Binding="{Binding Quantity}" Width="110"/>
+                                    <DataGridTextColumn Header="Цена покупки, ₽" Binding="{Binding UnitPrice}" Width="140"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </TabItem>
+
+                    <TabItem Header="Модерация отзывов">
+                        <Grid Margin="12">
+                            <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+                            <StackPanel Width="480" HorizontalAlignment="Left" Margin="0,0,0,10">
+                                <TextBlock Text="Товар для просмотра отзывов" Style="{StaticResource FieldLabel}" Margin="0,0,0,4"/>
+                                <ComboBox x:Name="AdminReviewProductCombo" DisplayMemberPath="Name"
+                                          SelectionChanged="AdminReviewProductCombo_SelectionChanged"/>
+                            </StackPanel>
+                            <DataGrid x:Name="AdminReviewsGrid" Grid.Row="1" IsReadOnly="True">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding ReviewId}" Width="55"/>
+                                    <DataGridTextColumn Header="Пользователь" Binding="{Binding Login}" Width="150"/>
+                                    <DataGridTextColumn Header="Оценка" Binding="{Binding Rating}" Width="75"/>
+                                    <DataGridTextColumn Header="Текст отзыва" Binding="{Binding ReviewText}" Width="*"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                            <Button Grid.Row="2" Content="Удалить выбранный отзыв" Click="DeleteReview_Click"
+                                    Style="{StaticResource DangerButton}" HorizontalAlignment="Right" Margin="0,10,0,0"/>
+                        </Grid>
+                    </TabItem>
+                </TabControl>
+            </TabItem>
+        </TabControl>
+
+        <Border Grid.Row="2" Background="#E5E9EC" BorderBrush="#D5DBDF" BorderThickness="0,1,0,0" Padding="12,6">
+            <TextBlock x:Name="StatusText" Text="Загрузка данных..." Style="{StaticResource HintText}"/>
+        </Border>
+    </Grid>
+</Window>
